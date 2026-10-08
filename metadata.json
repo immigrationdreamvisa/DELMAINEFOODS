@@ -1,0 +1,6 @@
+{
+  "name": "Delmaine Foods – Mediterranean Pantry & Culinary Journal",
+  "description": "Discover Delmaine Foods' Mediterranean-inspired fresh pasta, sauces, antipasto, pantry staples, authentic recipes, and food industry solutions in New Zealand.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

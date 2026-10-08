@@ -1,0 +1,17 @@
+{
+  "name": "Delmaine Foods – Mediterranean Pantry & Culinary Journal",
+  "short_name": "Delmaine Foods",
+  "description": "Discover Delmaine Foods' Mediterranean-inspired fresh pasta, sauces, antipasto, pantry staples, authentic recipes, and food industry solutions.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F7F1E6",
+  "theme_color": "#1B3322",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
