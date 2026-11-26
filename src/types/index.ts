@@ -10,6 +10,7 @@ export type PageId =
   | 'industrial-products'
   | 'sustainability'
   | 'careers'
+  | 'verify-offer'
   | 'contact';
 
 export type ProductCategorySlug =

@@ -65,6 +65,7 @@ export default function App() {
           'industrial-products',
           'sustainability',
           'careers',
+          'verify-offer',
           'contact'
         ].includes(primary)
       ) {
@@ -199,6 +200,14 @@ export default function App() {
         {currentPage === 'careers' && (
           <CareersPage
             onNavigate={navigate}
+            initialTab="overview"
+          />
+        )}
+
+        {currentPage === 'verify-offer' && (
+          <CareersPage
+            onNavigate={navigate}
+            initialTab="verify"
           />
         )}
 

@@ -145,6 +145,11 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenClubModal }) =
                 </button>
               </li>
               <li>
+                <button onClick={() => onNavigate('verify-offer')} className="hover:text-[#E7C85A] transition-colors text-[#E7C85A]/90">
+                  Verify Offer Letter
+                </button>
+              </li>
+              <li>
                 <button onClick={() => onNavigate('contact')} className="hover:text-[#E7C85A] transition-colors">
                   Contact & Support
                 </button>
@@ -213,10 +218,6 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenClubModal }) =
             <span aria-hidden="true">·</span>
             <button onClick={() => onNavigate('contact')} className="hover:text-[#F7F1E6]">
               Wholesale Enquiries
-            </button>
-            <span aria-hidden="true">·</span>
-            <button onClick={onOpenClubModal} className="hover:text-[#F7F1E6]">
-              Fine Food Club
             </button>
           </div>
         </div>

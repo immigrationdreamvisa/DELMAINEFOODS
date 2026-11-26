@@ -7,7 +7,7 @@ interface HeaderProps {
   currentPage: PageId;
   onNavigate: (page: PageId, extra?: { categorySlug?: ProductCategorySlug; productId?: string; recipeId?: string }) => void;
   onOpenSearch: () => void;
-  onOpenClubModal: () => void;
+  onOpenClubModal?: () => void;
   onOpenB2BModal: () => void;
 }
 
@@ -165,33 +165,33 @@ export const Header: React.FC<HeaderProps> = ({
             >
               Sustainability
             </button>
+
+            <button
+              onClick={() => onNavigate('careers')}
+              className={`py-2 transition-colors hover:text-[#C94F3D] ${
+                currentPage === 'careers' || currentPage === 'verify-offer' ? 'text-[#C94F3D] font-semibold' : ''
+              }`}
+            >
+              Career & Offer
+            </button>
           </nav>
 
-          {/* Zone 3: Actions (Search, Fine Food Club, Business CTA) */}
+          {/* Zone 3: Actions (Search, Business CTA, Mobile Menu) */}
           <div className="flex items-center gap-2 sm:gap-3">
             {/* Search Trigger */}
             <button
               onClick={onOpenSearch}
-              className="p-2 text-[#252721]/70 hover:text-[#252721] hover:bg-[#EFE7D8] rounded-full transition-colors"
+              className="p-2 text-[#252721]/70 hover:text-[#252721] hover:bg-[#EFE7D8] rounded-full transition-colors cursor-pointer"
               aria-label="Search products and recipes"
               title="Search (Ctrl + K)"
             >
               <Search className="w-4 h-4" />
             </button>
 
-            {/* Fine Food Club button */}
-            <button
-              onClick={onOpenClubModal}
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#596746] border border-[#596746]/40 rounded-md hover:bg-[#596746] hover:text-white transition-colors"
-            >
-              <Sparkles className="w-3.5 h-3.5 text-[#C94F3D]" />
-              <span>Fine Food Club</span>
-            </button>
-
             {/* Business Enquiry CTA */}
             <button
               onClick={onOpenB2BModal}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-white bg-[#C94F3D] rounded-md hover:bg-[#B33E2E] shadow-2xs transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-white bg-[#C94F3D] rounded-md hover:bg-[#B33E2E] shadow-2xs transition-colors whitespace-nowrap cursor-pointer"
             >
               <Building2 className="w-3.5 h-3.5" />
               <span>Commercial Enquiry</span>
@@ -200,7 +200,7 @@ export const Header: React.FC<HeaderProps> = ({
             {/* Mobile Menu Toggle */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2 text-[#252721] rounded-md hover:bg-[#EFE7D8] transition-colors"
+              className="lg:hidden p-2 text-[#252721] rounded-md hover:bg-[#EFE7D8] transition-colors cursor-pointer"
               aria-label="Toggle navigation menu"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -282,9 +282,9 @@ export const Header: React.FC<HeaderProps> = ({
                 setMobileMenuOpen(false);
                 onNavigate('careers');
               }}
-              className={`text-left py-2 px-3 rounded-md hover:bg-[#EFE7D8] ${currentPage === 'careers' ? 'text-[#C94F3D] font-bold bg-[#EFE7D8]/50' : ''}`}
+              className={`text-left py-2 px-3 rounded-md hover:bg-[#EFE7D8] ${currentPage === 'careers' || currentPage === 'verify-offer' ? 'text-[#C94F3D] font-bold bg-[#EFE7D8]/50' : ''}`}
             >
-              Careers at Delmaine
+              Career & Offer
             </button>
             <button
               onClick={() => {
@@ -300,18 +300,9 @@ export const Header: React.FC<HeaderProps> = ({
               <button
                 onClick={() => {
                   setMobileMenuOpen(false);
-                  onOpenClubModal();
-                }}
-                className="w-full text-center py-2 text-xs font-semibold text-[#596746] border border-[#596746] rounded-md"
-              >
-                Join Fine Food Club
-              </button>
-              <button
-                onClick={() => {
-                  setMobileMenuOpen(false);
                   onOpenB2BModal();
                 }}
-                className="w-full text-center py-2 text-xs font-semibold text-white bg-[#C94F3D] rounded-md"
+                className="w-full text-center py-2.5 text-xs font-semibold text-white bg-[#C94F3D] hover:bg-[#B33E2E] rounded-md transition-colors cursor-pointer"
               >
                 Commercial Enquiry
               </button>

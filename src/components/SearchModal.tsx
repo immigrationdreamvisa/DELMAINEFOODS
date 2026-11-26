@@ -128,6 +128,9 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose, onNav
                             <img
                               src={p.imageSrc}
                               alt={p.name}
+                              onError={(e) => {
+                                (e.currentTarget as HTMLImageElement).src = '/images/fresh_tortellini.jpg';
+                              }}
                               className="w-10 h-10 rounded-md object-cover border border-[#E8DFC9] shrink-0"
                             />
                           )}
@@ -169,6 +172,9 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose, onNav
                             <img
                               src={r.imageSrc}
                               alt={r.title}
+                              onError={(e) => {
+                                (e.currentTarget as HTMLImageElement).src = '/images/hero_spread.jpg';
+                              }}
                               className="w-10 h-10 rounded-md object-cover border border-[#E8DFC9] shrink-0"
                             />
                           )}
