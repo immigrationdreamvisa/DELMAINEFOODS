@@ -4,15 +4,12 @@ import {
   CheckCircle,
   AlertCircle,
   FileText,
-  Download,
-  ExternalLink,
   Building,
   Mail,
   Phone,
   Calendar,
   ShieldCheck,
   RefreshCw,
-  FileCheck2,
   Eye,
   FileBadge2,
   Info
@@ -67,14 +64,14 @@ export const OfferLetterVerification: React.FC<OfferLetterVerificationProps> = (
       return;
     }
 
+    setReference(cleanRef);
     setIsLoading(true);
     setError(null);
     setHasSearched(true);
 
     try {
-      // API call with query params: companyId and reference
       const companyId = '6b07fcbcd4520adeb0794161';
-      const url = `https://offer-letter-app-one.vercel.app/api/v1/public/offers?companyId=${encodeURIComponent(
+      const url = `https://offer-letter-app.onrender.com/api/v1/public/offers?companyId=${encodeURIComponent(
         companyId
       )}&reference=${encodeURIComponent(cleanRef)}`;
 
@@ -85,7 +82,12 @@ export const OfferLetterVerification: React.FC<OfferLetterVerificationProps> = (
         }
       });
 
-      const result = await response.json();
+      let result: any = null;
+      try {
+        result = await response.json();
+      } catch {
+        result = null;
+      }
 
       if (response.ok && result?.success && result?.data) {
         setOffer(result.data);
@@ -97,7 +99,7 @@ export const OfferLetterVerification: React.FC<OfferLetterVerificationProps> = (
             'Offer letter not found. Please verify your reference number and try again.'
         );
       }
-    } catch (err: any) {
+    } catch {
       setOffer(null);
       setError(
         'Unable to complete verification at this time. Please check your network connection and try again.'
@@ -108,7 +110,6 @@ export const OfferLetterVerification: React.FC<OfferLetterVerificationProps> = (
   };
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    // Automatically uppercase and clean
     setReference(e.target.value.toUpperCase());
     if (error) setError(null);
   };
@@ -137,28 +138,28 @@ export const OfferLetterVerification: React.FC<OfferLetterVerificationProps> = (
     const s = (status || '').toLowerCase();
     if (s === 'approved') {
       return (
-        <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 border border-emerald-300">
+        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 border border-emerald-300">
           <CheckCircle className="w-3.5 h-3.5 text-emerald-600" />
-          Approved & Verified
+          Approved
         </span>
       );
     }
     if (s === 'sent') {
       return (
-        <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-800 border border-blue-300">
+        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-800 border border-indigo-300">
           Sent
         </span>
       );
     }
     if (s === 'draft') {
       return (
-        <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 border border-amber-300">
+        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 border border-amber-300">
           Draft
         </span>
       );
     }
     return (
-      <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-800 border border-slate-300">
+      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-800 border border-slate-300">
         {status || 'Recorded'}
       </span>
     );
@@ -186,15 +187,15 @@ export const OfferLetterVerification: React.FC<OfferLetterVerificationProps> = (
     <div className={`w-full max-w-5xl mx-auto space-y-8 ${className}`}>
       {/* Header Title Section */}
       <div className="text-center space-y-3">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#596746]/10 text-[#596746] text-xs font-bold tracking-wide uppercase">
-          <ShieldCheck className="w-4 h-4 text-[#596746]" />
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/5 text-slate-700 border border-slate-200 text-xs font-bold tracking-wide uppercase">
+          <ShieldCheck className="w-4 h-4 text-emerald-600" />
           <span>Official Verification Portal</span>
         </div>
         <h2 className="font-editorial text-3xl sm:text-4xl font-bold text-[#252721] tracking-tight">
           Offer Letter & Document Verification
         </h2>
         <p className="text-sm sm:text-base text-[#61594A] max-w-2xl mx-auto">
-          Authenticate and inspect official Delmaine employment offers, contracts, and credential records in real time using your unique reference number.
+          Authenticate and inspect official employment offers and credential records in real time using your unique reference number.
         </p>
       </div>
 
@@ -205,7 +206,7 @@ export const OfferLetterVerification: React.FC<OfferLetterVerificationProps> = (
             htmlFor="offer-ref-input"
             className="block text-xs font-bold uppercase tracking-wider text-[#736B5C]"
           >
-            Enter Reference Number (e.g. OFF-2026-CZY9LD)
+            Enter Offer Letter Reference Number
           </label>
           <div className="flex flex-col sm:flex-row gap-3">
             <div className="relative flex-1">
@@ -217,8 +218,8 @@ export const OfferLetterVerification: React.FC<OfferLetterVerificationProps> = (
                 type="text"
                 value={reference}
                 onChange={handleInputChange}
-                placeholder="e.g. OFF-2026-CZY9LD"
-                className="w-full pl-11 pr-4 py-3 bg-[#FAF6EE] text-[#252721] font-mono text-sm sm:text-base font-semibold border border-[#D5C9B3] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C94F3D] focus:border-transparent transition-all placeholder:text-[#AAA08E] tracking-wider uppercase"
+                placeholder="Enter your reference number"
+                className="w-full pl-11 pr-16 py-3 bg-[#FAF6EE] text-[#252721] font-mono text-sm sm:text-base font-semibold border border-[#D5C9B3] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C94F3D] focus:border-transparent transition-all placeholder:text-[#AAA08E] tracking-wider uppercase"
                 disabled={isLoading}
               />
               {reference && !isLoading && (
@@ -228,7 +229,7 @@ export const OfferLetterVerification: React.FC<OfferLetterVerificationProps> = (
                     setReference('');
                     setError(null);
                   }}
-                  className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-xs text-[#9E9481] hover:text-[#252721]"
+                  className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-xs font-medium text-[#9E9481] hover:text-[#252721] cursor-pointer"
                 >
                   Clear
                 </button>
@@ -243,7 +244,7 @@ export const OfferLetterVerification: React.FC<OfferLetterVerificationProps> = (
               {isLoading ? (
                 <>
                   <RefreshCw className="w-4 h-4 animate-spin" />
-                  <span>Verifying Record...</span>
+                  <span>Verifying...</span>
                 </>
               ) : (
                 <>
@@ -255,12 +256,12 @@ export const OfferLetterVerification: React.FC<OfferLetterVerificationProps> = (
           </div>
 
           <div className="flex items-center justify-between text-xs text-[#8C8271] pt-1">
-            <span className="flex items-center gap-1">
-              <Info className="w-3.5 h-3.5 text-[#596746]" />
-              Secure live lookup against authorized immigration & HR databases.
+            <span className="flex items-center gap-1.5">
+              <Info className="w-3.5 h-3.5 text-[#596746] shrink-0" />
+              Secure live lookup against the official offer verification registry.
             </span>
             <span className="hidden sm:inline-block font-mono text-[11px] text-[#A69B88]">
-              Press [Enter] to search
+              Press [Enter] to verify
             </span>
           </div>
         </form>
@@ -274,10 +275,10 @@ export const OfferLetterVerification: React.FC<OfferLetterVerificationProps> = (
           </div>
           <div>
             <h3 className="font-editorial text-lg font-bold text-[#252721]">
-              Connecting to Document Verification Network...
+              Verifying Offer Reference...
             </h3>
             <p className="text-xs text-[#736B5C] mt-1">
-              Validating signature, reference hash, and cryptographic authenticity.
+              Retrieving official status, issuer details, and document preview.
             </p>
           </div>
         </div>
@@ -300,9 +301,9 @@ export const OfferLetterVerification: React.FC<OfferLetterVerificationProps> = (
               <div className="pt-2 text-xs text-red-800">
                 <span className="font-semibold">Troubleshooting tips:</span>
                 <ul className="list-disc list-inside mt-1 space-y-0.5 text-[#736B5C]">
-                  <li>Check for any missing hyphens or characters (e.g. <code className="bg-white/80 px-1 py-0.5 rounded font-mono">OFF-2026-CZY9LD</code>).</li>
-                  <li>Ensure the offer was officially approved and issued by the hiring agency or company.</li>
-                  <li>Contact Delmaine HR or your talent representative if you believe this is an error.</li>
+                  <li>Check for any missing hyphens, spaces, or characters in your reference code.</li>
+                  <li>Ensure the offer was officially approved and issued by the company.</li>
+                  <li>Contact HR or your talent representative if you believe this is an error.</li>
                 </ul>
               </div>
             </div>
@@ -312,21 +313,19 @@ export const OfferLetterVerification: React.FC<OfferLetterVerificationProps> = (
 
       {/* Success Result Card */}
       {!isLoading && offer && (
-        <div className="bg-white rounded-2xl border-2 border-[#596746]/40 shadow-lg overflow-hidden animate-in fade-in duration-300">
+        <div className="bg-white rounded-2xl border border-slate-200 shadow-lg overflow-hidden animate-in fade-in duration-300">
           {/* Card Top Banner */}
-          <div className="bg-gradient-to-r from-[#2B3524] to-[#3C4A32] text-white p-6 sm:p-8">
+          <div className="bg-gradient-to-r from-slate-900 via-slate-800 to-indigo-950 text-white p-6 sm:p-8">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-3.5">
                 <div className="w-12 h-12 rounded-xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-300 shrink-0">
-                  <ShieldCheck className="w-7 h-7" />
+                  <CheckCircle className="w-7 h-7" />
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
                     <span className="text-xs font-bold uppercase tracking-wider text-emerald-300">
-                      Verified Genuine Document
+                      Verified Official Record
                     </span>
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                    <span className="text-xs text-emerald-200">Official Record</span>
                   </div>
                   <h3 className="text-xl sm:text-2xl font-mono font-bold tracking-wider mt-0.5">
                     {offer.reference}
@@ -336,76 +335,68 @@ export const OfferLetterVerification: React.FC<OfferLetterVerificationProps> = (
 
               <div className="flex flex-wrap items-center gap-3">
                 {getStatusBadge(offer.status)}
-                {offer.file?.url && (
-                  <a
-                    href={offer.file.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 px-4 py-2 bg-white/10 hover:bg-white/20 text-white text-xs font-semibold rounded-lg border border-white/20 transition-colors backdrop-blur-xs"
-                  >
-                    <Download className="w-3.5 h-3.5" />
-                    <span>Download Original</span>
-                  </a>
-                )}
               </div>
             </div>
           </div>
 
           {/* Details Grid */}
-          <div className="p-6 sm:p-8 border-b border-[#E4DAC6] bg-[#FAF6EE]/50">
+          <div className="p-6 sm:p-8 border-b border-slate-200 bg-slate-50/70">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {/* Reference & Issue Date */}
               <div className="space-y-1">
-                <span className="text-xs font-bold text-[#736B5C] uppercase tracking-wider flex items-center gap-1.5">
-                  <Calendar className="w-3.5 h-3.5 text-[#C94F3D]" />
-                  Issue Date & Timestamp
+                <span className="text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
+                  <Calendar className="w-3.5 h-3.5 text-indigo-600" />
+                  Issue Date
                 </span>
-                <p className="text-sm font-semibold text-[#252721]">
+                <p className="text-sm font-semibold text-slate-900">
                   {formatDate(offer.createdAt)}
                 </p>
                 {offer.notes && (
-                  <p className="text-xs text-[#596746] font-medium pt-1">
-                    Status Note: {offer.notes}
+                  <p className="text-xs text-emerald-700 font-medium pt-1">
+                    Note: {offer.notes}
                   </p>
                 )}
               </div>
 
               {/* Issuing Organisation */}
               <div className="space-y-1">
-                <span className="text-xs font-bold text-[#736B5C] uppercase tracking-wider flex items-center gap-1.5">
-                  <Building className="w-3.5 h-3.5 text-[#C94F3D]" />
+                <span className="text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
+                  <Building className="w-3.5 h-3.5 text-indigo-600" />
                   Issuing Organisation
                 </span>
-                <p className="text-sm font-semibold text-[#252721]">
-                  {offer.company?.name || 'Delmaine Fine Foods Limited'}
+                <p className="text-sm font-semibold text-slate-900">
+                  {offer.company?.name || 'Verified Employer'}
                 </p>
-                <div className="text-xs text-[#736B5C] space-y-0.5">
+                <div className="text-xs text-slate-600 space-y-0.5">
                   {offer.company?.email && (
-                    <p className="flex items-center gap-1">
-                      <Mail className="w-3 h-3 text-[#9E9481]" />
+                    <p className="flex items-center gap-1.5">
+                      <Mail className="w-3 h-3 text-slate-400" />
                       <span>{offer.company.email}</span>
                     </p>
                   )}
                   {offer.company?.phone && (
-                    <p className="flex items-center gap-1">
-                      <Phone className="w-3 h-3 text-[#9E9481]" />
+                    <p className="flex items-center gap-1.5">
+                      <Phone className="w-3 h-3 text-slate-400" />
                       <span>{offer.company.phone}</span>
                     </p>
                   )}
                 </div>
               </div>
 
-              {/* Document Metadata */}
+              {/* Document Metadata (without exposing PDF file/offer name) */}
               <div className="space-y-1">
-                <span className="text-xs font-bold text-[#736B5C] uppercase tracking-wider flex items-center gap-1.5">
-                  <FileText className="w-3.5 h-3.5 text-[#C94F3D]" />
-                  Document Information
+                <span className="text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
+                  <FileText className="w-3.5 h-3.5 text-indigo-600" />
+                  Document Details
                 </span>
-                <p className="text-sm font-semibold text-[#252721] truncate" title={offer.file?.originalName}>
-                  {offer.file?.originalName || 'Offer_Letter.pdf'}
+                <p className="text-sm font-semibold text-slate-900">
+                  Authenticated Offer Document
                 </p>
-                <p className="text-xs text-[#736B5C]">
-                  Format: <span className="uppercase font-mono font-semibold">{offer.file?.format || (isPdf(offer.file) ? 'PDF' : 'DOC')}</span>
+                <p className="text-xs text-slate-600">
+                  Format:{' '}
+                  <span className="uppercase font-mono font-semibold">
+                    {offer.file?.format || (isPdf(offer.file) ? 'PDF' : isImage(offer.file) ? 'IMAGE' : 'DOCUMENT')}
+                  </span>
                   {offer.file?.size ? ` · ${formatFileSize(offer.file.size)}` : ''}
                 </p>
               </div>
@@ -414,85 +405,46 @@ export const OfferLetterVerification: React.FC<OfferLetterVerificationProps> = (
 
           {/* Document Preview & Viewer Section */}
           <div className="p-6 sm:p-8 space-y-4">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div>
-                <h4 className="font-editorial text-xl font-bold text-[#252721] flex items-center gap-2">
-                  <Eye className="w-5 h-5 text-[#596746]" />
-                  Official Document Preview
-                </h4>
-                <p className="text-xs text-[#736B5C] mt-0.5">
-                  Interactive view of the verified offer letter document.
-                </p>
-              </div>
-
-              {offer.file?.url && (
-                <div className="flex items-center gap-2">
-                  <a
-                    href={offer.file.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-[#FAF6EE] hover:bg-[#EFE7D8] text-[#252721] text-xs font-semibold rounded-lg border border-[#D5C9B3] transition-colors"
-                  >
-                    <ExternalLink className="w-3.5 h-3.5" />
-                    <span>Open in New Tab</span>
-                  </a>
-                  <a
-                    href={offer.file.url}
-                    download={offer.file?.originalName || 'Offer_Letter.pdf'}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-[#C94F3D] hover:bg-[#B33E2E] text-white text-xs font-semibold rounded-lg shadow-2xs transition-colors"
-                  >
-                    <Download className="w-3.5 h-3.5" />
-                    <span>Download PDF</span>
-                  </a>
-                </div>
-              )}
+            <div>
+              <h4 className="font-editorial text-xl font-bold text-slate-900 flex items-center gap-2">
+                <Eye className="w-5 h-5 text-indigo-600" />
+                Official Document Preview
+              </h4>
+              <p className="text-xs text-slate-500 mt-0.5">
+                Embedded view of the verified offer letter document.
+              </p>
             </div>
 
             {/* Viewer Render */}
-            <div className="bg-[#F4EFE6] rounded-xl border border-[#E4DAC6] overflow-hidden p-2 sm:p-4 min-h-[360px] sm:min-h-[420px] flex items-center justify-center">
+            <div className="bg-slate-100 rounded-xl border border-slate-200 overflow-hidden p-2 sm:p-4 min-h-[360px] sm:min-h-[420px] flex items-center justify-center">
               {offer.file?.url ? (
                 isPdf(offer.file) ? (
-                  <div className="w-full h-[520px] sm:h-[650px] rounded-lg overflow-hidden border border-[#D5C9B3] bg-white shadow-inner flex flex-col">
-                    <iframe
-                      src={`${offer.file.url}#toolbar=1&navpanes=0&scrollbar=1`}
-                      title="Offer Letter Document Preview"
-                      className="w-full h-full flex-1 border-0"
-                    />
-                  </div>
+                  <iframe
+                    src={`${offer.file.url}#toolbar=0&navpanes=0&scrollbar=1`}
+                    title="Offer Letter Document Preview"
+                    className="w-full h-[520px] sm:h-[600px] rounded-xl border border-slate-200 bg-white shadow-inner"
+                  />
                 ) : isImage(offer.file) ? (
                   <div className="w-full flex flex-col items-center justify-center py-2 sm:py-4">
                     <img
                       src={offer.file.url}
                       alt="Offer Document"
-                      className="max-h-[500px] sm:max-h-[600px] w-auto max-w-full object-contain mx-auto rounded-xl shadow-md border border-[#D5C9B3] bg-white"
+                      className="max-h-[500px] sm:max-h-[600px] w-auto max-w-full object-contain mx-auto rounded-xl shadow border border-slate-200 bg-white"
                     />
                   </div>
                 ) : (
-                  <div className="text-center py-12 px-4 space-y-4">
-                    <FileCheck2 className="w-12 h-12 text-[#596746] mx-auto" />
-                    <div className="space-y-1">
-                      <p className="font-semibold text-sm text-[#252721]">
-                        Document is ready for review
-                      </p>
-                      <p className="text-xs text-[#736B5C]">
-                        {offer.file.originalName || 'Offer letter file is attached to this record.'}
-                      </p>
-                    </div>
-                    <a
-                      href={offer.file.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#C94F3D] hover:bg-[#B33E2E] text-white text-xs font-semibold rounded-lg shadow-xs transition-colors"
-                    >
-                      <Download className="w-4 h-4" />
-                      <span>Download Offer Document</span>
-                    </a>
+                  <div className="text-center py-12 px-4 space-y-2">
+                    <ShieldCheck className="w-10 h-10 text-emerald-600 mx-auto" />
+                    <p className="font-semibold text-sm text-slate-900">
+                      Record Verified
+                    </p>
+                    <p className="text-xs text-slate-600">
+                      Inline preview is only supported for PDF and image files.
+                    </p>
                   </div>
                 )
               ) : (
-                <div className="text-center py-12 text-xs text-[#736B5C]">
+                <div className="text-center py-12 text-xs text-slate-500">
                   No document file was linked to this verified reference record.
                 </div>
               )}
@@ -504,7 +456,7 @@ export const OfferLetterVerification: React.FC<OfferLetterVerificationProps> = (
       {/* Helpful Info Footer */}
       {!offer && !isLoading && !hasSearched && (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
-          <div className="bg-white/70 border border-[#E8DFC9] p-5 rounded-xl space-y-2">
+          <div className="bg-white/80 border border-[#E8DFC9] p-5 rounded-xl space-y-2">
             <div className="w-8 h-8 rounded-lg bg-[#C94F3D]/10 text-[#C94F3D] flex items-center justify-center font-bold">
               1
             </div>
@@ -512,11 +464,11 @@ export const OfferLetterVerification: React.FC<OfferLetterVerificationProps> = (
               Locate Reference Code
             </h4>
             <p className="text-xs text-[#736B5C] leading-relaxed">
-              Find your unique reference number on the top-right corner of your official offer email or physical letter.
+              Find your unique reference number on your official offer email or physical letter.
             </p>
           </div>
 
-          <div className="bg-white/70 border border-[#E8DFC9] p-5 rounded-xl space-y-2">
+          <div className="bg-white/80 border border-[#E8DFC9] p-5 rounded-xl space-y-2">
             <div className="w-8 h-8 rounded-lg bg-[#596746]/10 text-[#596746] flex items-center justify-center font-bold">
               2
             </div>
@@ -524,19 +476,19 @@ export const OfferLetterVerification: React.FC<OfferLetterVerificationProps> = (
               Instant Verification
             </h4>
             <p className="text-xs text-[#736B5C] leading-relaxed">
-              Our central registry verifies the issue date, authorized signature, and current approval status.
+              Our central registry verifies the issue date, issuing company details, and current approval status.
             </p>
           </div>
 
-          <div className="bg-white/70 border border-[#E8DFC9] p-5 rounded-xl space-y-2">
+          <div className="bg-white/80 border border-[#E8DFC9] p-5 rounded-xl space-y-2">
             <div className="w-8 h-8 rounded-lg bg-[#B96C4C]/10 text-[#B96C4C] flex items-center justify-center font-bold">
               3
             </div>
             <h4 className="font-editorial text-sm font-bold text-[#252721]">
-              Download Authenticated Copy
+              Inspect Verified Copy
             </h4>
             <p className="text-xs text-[#736B5C] leading-relaxed">
-              Preview and save your tamper-evident PDF or image document for visa, bank, or immigration purposes.
+              View your authenticated PDF or image offer document directly inside the secure preview panel.
             </p>
           </div>
         </div>

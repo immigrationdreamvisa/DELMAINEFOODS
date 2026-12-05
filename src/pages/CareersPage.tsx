@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   Users,
   Heart,
@@ -85,6 +85,10 @@ const JOB_OPENINGS: JobOpening[] = [
 
 export const CareersPage: React.FC<CareersPageProps> = ({ onNavigate, initialTab = 'overview' }) => {
   const [activeTab, setActiveTab] = useState<'overview' | 'verify'>(initialTab);
+
+  useEffect(() => {
+    setActiveTab(initialTab);
+  }, [initialTab]);
   const [selectedJob, setSelectedJob] = useState<JobOpening | null>(null);
   const [departmentFilter, setDepartmentFilter] = useState<string>('all');
   const [submitted, setSubmitted] = useState(false);
@@ -421,7 +425,7 @@ export const CareersPage: React.FC<CareersPageProps> = ({ onNavigate, initialTab
                   Already Received an Employment Offer Letter?
                 </h3>
                 <p className="text-xs sm:text-sm text-[#D5CDBC] max-w-xl">
-                  Authenticate your official reference number (e.g. <code className="bg-white/15 px-1.5 py-0.5 rounded font-mono">OFF-2026-CZY9LD</code>), review issuing credentials, and access verified PDF records.
+                  Authenticate your official reference number, review issuing credentials, and view verified PDF records.
                 </p>
               </div>
             </div>
